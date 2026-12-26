@@ -27,9 +27,8 @@ jobs:
 
       - name: Install Android SDK
         run: |
-          echo "y" | sudo sdkmanager --licenses
-          sudo sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       - name: Build APK
         run: gradle assembleDebug
 
